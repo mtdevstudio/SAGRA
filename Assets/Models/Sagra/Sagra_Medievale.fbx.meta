@@ -1,0 +1,728 @@
+fileFormatVersion: 2
+guid: 4158c4d182e692d4ea95021e01449416
+ModelImporter:
+  serializedVersion: 24000
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Acqua
+    second: {fileID: 2100000, guid: 60a6058057d76064c9d5fb7461446432, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Bandierina_0
+    second: {fileID: 2100000, guid: 42485dc178e4d2b4d8b95a272a28942d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Bandierina_1
+    second: {fileID: 2100000, guid: 5b5a3ecb95f277b49bffb91bc68535f8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Bandierina_2
+    second: {fileID: 2100000, guid: 59f974ac0befc5e4ca0397d70cf58645, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Bandierina_3
+    second: {fileID: 2100000, guid: 227032b0a8a676e4cb3ef5908ff80157, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Bandierina_4
+    second: {fileID: 2100000, guid: 21490f64e41ec964e8e76197e9b5b370, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: COL_Invisibile
+    second: {fileID: 2100000, guid: a111adc47a2d5c04eaf3ce849f0b354f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Chioma_A
+    second: {fileID: 2100000, guid: 40077ef7fc3cc7546a4cf9fe463186ce, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Chioma_B
+    second: {fileID: 2100000, guid: b00009bb6783b7b46898f5501411e0d1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Corda
+    second: {fileID: 2100000, guid: 7ee55747eb9d71946a1e457e1437ae77, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Legno_Banco
+    second: {fileID: 2100000, guid: cc4b038a7f875a04ead3bb6facc95035, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Legno_Scuro
+    second: {fileID: 2100000, guid: 1c3b26ad0a6be23498ac9f2168bc36fe, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Legno_Tavolo
+    second: {fileID: 2100000, guid: aac40d357f1ff71448d8df8b56c980ec, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_Brick
+    second: {fileID: 2100000, guid: 621a388174079e649a2e19805d14b793, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_Brick.001
+    second: {fileID: 2100000, guid: 0b939dcb72fa54c43bb6b27b918a3960, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_Brick.002
+    second: {fileID: 2100000, guid: 6566ba6727189954a88a226db691cc93, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_Brick.003
+    second: {fileID: 2100000, guid: 2327c1a32a877a240bad3219701f7d80, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_Brick.004
+    second: {fileID: 2100000, guid: 557d67c93d7a57c4e84809df0fa75c2c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_MetalOrnaments
+    second: {fileID: 2100000, guid: a70b38addda577b4da2b071356396847, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_Plaster
+    second: {fileID: 2100000, guid: 6f756d3e6112d8a4eab7be12803ba426, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_Plaster.001
+    second: {fileID: 2100000, guid: 174fc361ed13fe145ba17b00bd28370c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_Plaster.002
+    second: {fileID: 2100000, guid: 2de40d575545c4b4199422c5a3e13a63, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_Plaster.003
+    second: {fileID: 2100000, guid: 8e5347793e4b173468ff3e85faf66aa1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_Plaster.004
+    second: {fileID: 2100000, guid: 31600f8ebe05eb049b4b4147e14c0ec2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_Plaster.005
+    second: {fileID: 2100000, guid: 01a061e4b07add44e8cbeb45a5391cf4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_Plaster.006
+    second: {fileID: 2100000, guid: f7f932e570db989479eface5a0406a58, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_Plaster.007
+    second: {fileID: 2100000, guid: 792526d9cf74d5e47b8c2de272e26f87, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_Plaster.008
+    second: {fileID: 2100000, guid: fd03100d8c30f4d41baaa16ab8e29953, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_Plaster.009
+    second: {fileID: 2100000, guid: 2c6116a1e355f684e9bd35c9aa110d80, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_Plaster.010
+    second: {fileID: 2100000, guid: abb2d34a53fd63c4f94e814fe26886ca, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_Plaster.011
+    second: {fileID: 2100000, guid: 6bbfcb11ce1e7994c93bfff95eea258a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_Plaster.012
+    second: {fileID: 2100000, guid: ed861d09710893142a68cffb23ec2c53, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_Plaster.013
+    second: {fileID: 2100000, guid: 96c0ae7fea5a9ad499a871e752bc640e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_RockTrim
+    second: {fileID: 2100000, guid: af08224a410781b41acc0843cf2fafff, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_RockTrim.001
+    second: {fileID: 2100000, guid: d7be554517636724aa09a84382ed168f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_RockTrim.002
+    second: {fileID: 2100000, guid: 051704cda38fb22439913035b2a3fd70, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_RockTrim.003
+    second: {fileID: 2100000, guid: 8539c6fd5795aa8449f88e33948c9f9b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_RockTrim.004
+    second: {fileID: 2100000, guid: 89df0da7ea063c24f8db3a009e47fa4a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_RoundTiles
+    second: {fileID: 2100000, guid: 62804fa1cbe70b74d81064cfa634354a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_RoundTiles.001
+    second: {fileID: 2100000, guid: 6a46a4c755203604c8a2129f6d761057, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_RoundTiles.002
+    second: {fileID: 2100000, guid: 179c2bc1720bdd645baf4998e2a5100b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_RoundTiles.003
+    second: {fileID: 2100000, guid: fa9333363cfd82548875a72e0f0074b1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_RoundTiles.004
+    second: {fileID: 2100000, guid: a99152ed0049f1145afb3e7b4ab99683, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_RoundTiles.005
+    second: {fileID: 2100000, guid: dc87701acc9a30c4a8f3bf941f75ec1b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_RoundTiles.006
+    second: {fileID: 2100000, guid: 96795f695e25359408b65df95738764c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_RoundTiles.007
+    second: {fileID: 2100000, guid: 6380166761f201740adc1b1f46f453c1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_RoundTiles.008
+    second: {fileID: 2100000, guid: 57b5363d1831fd24ebb3cb44e2b2a967, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_RoundTiles.009
+    second: {fileID: 2100000, guid: d78647bf6b888f744a6fbdc0428c5892, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_UnevenBrick
+    second: {fileID: 2100000, guid: aaca9baf23087f645ac2bae469770236, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_UnevenBrick.001
+    second: {fileID: 2100000, guid: f89573e853dd5374e880040f78207754, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_UnevenBrick.002
+    second: {fileID: 2100000, guid: 31f8300643883574088739ecd071e872, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_UnevenBrick.003
+    second: {fileID: 2100000, guid: a2cdd0b5eb2182b4fb1bb13a95403837, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_UnevenBrick.004
+    second: {fileID: 2100000, guid: 5d60f4bdd768aa44386144773fbce9a8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_Vine
+    second: {fileID: 2100000, guid: fae42c4dbd8ecde45a19a747341e860b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_Vine.001
+    second: {fileID: 2100000, guid: 2ca319085aa026440a6bf5517a1a1151, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_Vine.002
+    second: {fileID: 2100000, guid: fdee09f35b8e9ad49bea9753ae9f69e7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_WindowGlass
+    second: {fileID: 2100000, guid: bfeebff8962bd4547b3f6031d4c42731, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_WindowGlass.001
+    second: {fileID: 2100000, guid: 7582e2faf60dccf4d8039bc709008cf7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_WindowGlass.002
+    second: {fileID: 2100000, guid: a1e9c144aaa4de0479a8d0cf7f89fdf2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_WindowGlass.003
+    second: {fileID: 2100000, guid: 080497ba8a172dd47a81479077de3962, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_WindowGlass.004
+    second: {fileID: 2100000, guid: 832f80b61ed838a40b50e4d026bacedb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_WoodTrim
+    second: {fileID: 2100000, guid: cd7e1ec8129a58542bb1cae5a419995e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_WoodTrim.001
+    second: {fileID: 2100000, guid: 8567af6ae67ae2c49a5d727df3b4c67a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_WoodTrim.002
+    second: {fileID: 2100000, guid: e3b7e1351902ab541969b026eeb1b84d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_WoodTrim.003
+    second: {fileID: 2100000, guid: e59f299899c08fd489d4da6dc158e26f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_WoodTrim.004
+    second: {fileID: 2100000, guid: ba5587abea2d727458cc4672447085f9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_WoodTrim.005
+    second: {fileID: 2100000, guid: bc05678e857d79c4f9b7d81748e7f445, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_WoodTrim.006
+    second: {fileID: 2100000, guid: f46f295427a9f624ba5bd142d585fe8d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_WoodTrim.007
+    second: {fileID: 2100000, guid: 486c5ff6a3229cd41998f19051750445, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_WoodTrim.008
+    second: {fileID: 2100000, guid: 1d392e9ede2bb0b45ae3d144e6f0e467, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_WoodTrim.009
+    second: {fileID: 2100000, guid: c2c206bd1f44eb54ca84c064b92f1bbd, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_WoodTrim.010
+    second: {fileID: 2100000, guid: 6fa7502aa2ea0354080123627bab4088, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_WoodTrim.011
+    second: {fileID: 2100000, guid: 82c65f02fa7b7964e9a92374f2c882f0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_WoodTrim.012
+    second: {fileID: 2100000, guid: e3e0f32b9a2c75c47bf08385d9ac4016, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_WoodTrim.013
+    second: {fileID: 2100000, guid: 000bcb3c83b68954e9ec59e5d0768170, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_WoodTrim.014
+    second: {fileID: 2100000, guid: fd4b4018668fa9a49986a2f5c0ed7cce, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_WoodTrim.015
+    second: {fileID: 2100000, guid: e7d4108eb102b7e4a862290ca7c9dcb9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_WoodTrim.016
+    second: {fileID: 2100000, guid: 9678af1b5a1e07942992c5b67ffe8c83, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_WoodTrim.017
+    second: {fileID: 2100000, guid: 2599a4da16fc63f40a6a4f1ff55c1503, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_WoodTrim.018
+    second: {fileID: 2100000, guid: 597db6c40525d564bad3b66b097076bd, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_WoodTrim.019
+    second: {fileID: 2100000, guid: ce3989c9a71a22f41b55f5e865a422db, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_WoodTrim.020
+    second: {fileID: 2100000, guid: c59f21aba24e19d4b8dd491bd63e2631, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_WoodTrim.021
+    second: {fileID: 2100000, guid: 2725acc7b803767459063708128faf4c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_WoodTrim.022
+    second: {fileID: 2100000, guid: 5fd94c98e058a8047af31d2980e5990b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_WoodTrim.023
+    second: {fileID: 2100000, guid: e26041d7625c12246a9f20d6a9f79b0f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_WoodTrim.024
+    second: {fileID: 2100000, guid: 938a60ba711c9394687a791820034096, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_WoodTrim.025
+    second: {fileID: 2100000, guid: 77811f3d3002d214a8069d8c4dbac9a6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_WoodTrim.026
+    second: {fileID: 2100000, guid: 8aadee37723e3194aa500807296fc31e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_WoodTrim.027
+    second: {fileID: 2100000, guid: f545ff9f1b018184ab00452a6e31672c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_WoodTrim.028
+    second: {fileID: 2100000, guid: 27cb5fa2ba816e2429dae1c044c5e73f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_WoodTrim.029
+    second: {fileID: 2100000, guid: c149ed9db6c2f004282ecb69062d5a3a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_WoodTrim.030
+    second: {fileID: 2100000, guid: 0e4132fa14e09fb409010335047fa2e8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_WoodTrim.031
+    second: {fileID: 2100000, guid: b4ffbd790d7865347b39a6bc94d5add2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_WoodTrim_Wear
+    second: {fileID: 2100000, guid: 9357229dde647854a94031734b3ab4c4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_WoodTrim_Wear.001
+    second: {fileID: 2100000, guid: 96c2803400d59b24387f25d9ffb6ca29, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_WoodTrim_Wear.002
+    second: {fileID: 2100000, guid: 38e271bd745348c419f9c272af58d964, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_WoodTrim_Wear.003
+    second: {fileID: 2100000, guid: 545e89742d6424642868b0b0827c8edb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_WoodTrim_Wear.004
+    second: {fileID: 2100000, guid: 36159ccb8b0b51a4ba35b2b8ddeb6ff1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Neve
+    second: {fileID: 2100000, guid: f04eab510409c714db75579e4f721d7d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Prato
+    second: {fileID: 2100000, guid: 7ec1a5633c6b42a408700522b782d35c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Prato_Scuro
+    second: {fileID: 2100000, guid: a8c12a27daa22f646872c0ad4ac55acb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Roccia
+    second: {fileID: 2100000, guid: 7a7958aecbca86146bc0a386d39af0a2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Sagra_Palette
+    second: {fileID: 2100000, guid: 4685cc974718e3540864f38467ec844f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Tela_Banco_Arrosto
+    second: {fileID: 2100000, guid: c74f193a60588a14c9450c639f3ed315, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Tela_Banco_Pane
+    second: {fileID: 2100000, guid: 5e1fa6737b532fb46ac6bf975d356172, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Tela_Banco_Vino
+    second: {fileID: 2100000, guid: d279a84bfdc4e3f449d2ae0eb93c0b7c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Tela_Banco_Zuppa
+    second: {fileID: 2100000, guid: 84ba7719afbda7d4f8d72a2236a2608c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Tela_Bianca
+    second: {fileID: 2100000, guid: 38830f3ce2aada24885507ac55f8eeb8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Terra_Lago
+    second: {fileID: 2100000, guid: efb836f8a1ff23742a66071b3d6be1d0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Tronco
+    second: {fileID: 2100000, guid: 989e92d5f6f20a24d8ae0fcf297c1b78, type: 2}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: T_Brick_BaseColor
+    second: {fileID: 2800000, guid: d768119613debd449ab100b1c49ba528, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: T_Brick_Normal
+    second: {fileID: 2800000, guid: 505938d0e47aef349a051f64c98a88b1, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: T_MetalOrnaments_BaseColor
+    second: {fileID: 2800000, guid: 18d3ba7000f1591438158a03e6a2637c, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: T_Plaster_BaseColor
+    second: {fileID: 2800000, guid: 37b5c31680d825e469fa3c357c2ee9ef, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: T_Plaster_Normal
+    second: {fileID: 2800000, guid: 0bf291862d808774d994942cdf1a47c6, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: T_RockTrim_BaseColor
+    second: {fileID: 2800000, guid: 34a9f0931fa32e441a0ed101d110a111, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: T_RockTrim_Normal
+    second: {fileID: 2800000, guid: c09844e9d3333db4e992c6925839da84, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: T_RoundTiles_BaseColor
+    second: {fileID: 2800000, guid: 3cd726a4c18727943a851c77471ef642, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: T_RoundTiles_Normal
+    second: {fileID: 2800000, guid: d6ef7282471291e449f3f641a0ae4a30, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: T_UnevenBrick_BaseColor
+    second: {fileID: 2800000, guid: a540e6838f628214fa500d674764aaaa, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: T_UnevenBrick_Normal
+    second: {fileID: 2800000, guid: 994f148953c032343a36b3529478d8ed, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: T_WoodTrim_BaseColor
+    second: {fileID: 2800000, guid: 0b3532d288c4c7d439ce8a08554d6a7b, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: T_WoodTrim_Normal
+    second: {fileID: 2800000, guid: 6752056f74e228049bbb319517aee4d5, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: sagra_palette
+    second: {fileID: 2800000, guid: 7b03fd544cec5de43addb6e0ee2255aa, type: 3}
+  materials:
+    materialImportMode: 2
+    materialName: 0
+    materialSearch: 1
+    materialLocation: 1
+    searchTexturesGlobally: 0
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    removeConstantScaleCurves: 0
+    motionNodeName: 
+    animationImportErrors: 
+    animationImportWarnings: 
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    importAnimatedCustomProperties: 0
+    importConstraints: 0
+    animationCompression: 1
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    extraUserProperties: []
+    clipAnimations: []
+    isReadable: 0
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    useSRGBMaterialColor: 1
+    sortHierarchyByName: 1
+    importPhysicalCameras: 1
+    importVisibility: 1
+    importBlendShapes: 1
+    importCameras: 1
+    importLights: 1
+    nodeNameCollisionStrategy: 1
+    fileIdsGeneration: 2
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    keepQuads: 0
+    weldVertices: 1
+    bakeAxisConversion: 0
+    preserveHierarchy: 0
+    skinWeightsMode: 0
+    maxBonesPerVertex: 4
+    minBoneWeight: 0.001
+    optimizeBones: 1
+    meshOptimizationFlags: -1
+    indexFormat: 2
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVMarginMethod: 1
+    secondaryUVMinLightmapResolution: 40
+    secondaryUVMinObjectScale: 1
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+    strictVertexDataChecks: 0
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+    normalCalculationMode: 4
+    legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
+    blendShapeNormalImportMode: 1
+    normalSmoothingSource: 0
+  referencedClips: []
+  importAnimation: 1
+  humanDescription:
+    serializedVersion: 3
+    human: []
+    skeleton: []
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    globalScale: 1
+    rootMotionBoneName: 
+    hasTranslationDoF: 0
+    hasExtraRoot: 0
+    skeletonHasParents: 1
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  autoGenerateAvatarMappingIfUnspecified: 1
+  animationType: 2
+  humanoidOversampling: 1
+  avatarSetup: 0
+  addHumanoidExtraRootOnlyWhenUsingAvatar: 1
+  importBlendShapeDeformPercent: 1
+  remapMaterialsIfMaterialImportModeIsNone: 0
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
