@@ -1,4 +1,4 @@
-using Unity.Netcode;
+﻿using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -73,7 +73,8 @@ public class PlayerInteraction : NetworkBehaviour
     void TryPickup()
     {
         if (Physics.Raycast(cameraTransform.position, cameraTransform.forward,
-                            out RaycastHit hit, grabDistance))
+                            out RaycastHit hit, grabDistance,
+                            Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
         {
             var grabbable = hit.collider.GetComponentInParent<Grabbable>();
             if (grabbable != null && !grabbable.IsHeld)

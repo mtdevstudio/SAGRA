@@ -11,11 +11,14 @@ public class Customer : NetworkBehaviour
 
     public NetworkVariable<float> PatienceLeft = new NetworkVariable<float>(30f);
 
+    [Tooltip("Pallina sopra la testa che cambia colore con la pazienza")]
+    public Renderer patienceIndicator;
+
     Renderer rend;
 
     void Awake()
     {
-        rend = GetComponentInChildren<Renderer>();
+        rend = patienceIndicator != null ? patienceIndicator : GetComponentInChildren<Renderer>();
     }
 
     public override void OnNetworkSpawn()

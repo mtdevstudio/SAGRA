@@ -1,6 +1,7 @@
 using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Rendering;
 
 [RequireComponent(typeof(CharacterController))]
 public class FirstPersonController : NetworkBehaviour
@@ -41,6 +42,11 @@ public class FirstPersonController : NetworkBehaviour
         controller.enabled = false;
         transform.position = new Vector3(Random.Range(-3f, 3f), 1f, Random.Range(-3f, 3f));
         controller.enabled = true;
+
+        // Il mio corpo non lo vedo dalla mia camera (ma faccio ancora ombra);
+        // gli altri giocatori invece lo vedono normalmente.
+        foreach (var r in GetComponentsInChildren<Renderer>())
+            r.shadowCastingMode = ShadowCastingMode.ShadowsOnly;
 
         LockCursor(true);
     }
