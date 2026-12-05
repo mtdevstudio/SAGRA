@@ -16,6 +16,7 @@ GameObject:
   - component: {fileID: 8222743283892128369}
   - component: {fileID: 8345942331760190951}
   - component: {fileID: 4258780383842233800}
+  - component: {fileID: 2173512077554217896}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -218,7 +219,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1648242325108756400}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 01c9f830bd5c71c4b8b01898c1c86afe, type: 3}
   m_Name: 
@@ -229,6 +230,30 @@ MonoBehaviour:
   grabDistance: 3
   throwForce: 12
   dropForce: 2
+--- !u!114 &2173512077554217896
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1648242325108756400}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 76261752946032f4f919905ee6d87eeb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ShowTopMostFoldoutHeaderGroup: 1
+  portata: 2.2
+  forzaLancio: 11
+  caricaMax: 0.8
+  mano: {fileID: 0}
+  cam: {fileID: 0}
+  giriPerVelocitaMax: 600
+  oggettoId:
+    UpdateTraits:
+      MinSecondsBetweenUpdates: 0
+      MaxSecondsBetweenUpdates: 0
+    m_InternalValue: 18446744073709551615
 --- !u!1 &1881033564477196863
 GameObject:
   m_ObjectHideFlags: 0

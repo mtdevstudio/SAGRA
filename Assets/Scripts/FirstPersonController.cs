@@ -61,6 +61,7 @@ public class FirstPersonController : NetworkBehaviour
 
     void Look()
     {
+        if (ManiGiocatore.BloccaVisuale) return;   // mentre giri il mestolo il mouse mescola
         if (Mouse.current == null || Cursor.lockState != CursorLockMode.Locked) return;
 
         Vector2 delta = Mouse.current.delta.ReadValue() * mouseSensitivity;

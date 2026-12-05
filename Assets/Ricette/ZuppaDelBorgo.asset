@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff094f878c772a64c8ed2aa61b897ad6, type: 3}
+  m_Name: ZuppaDelBorgo
+  m_EditorClassIdentifier: 
+  nome: Zuppa del Borgo
+  ingredienti:
+  - carota
+  - cipolla
+  - patata
+  tempoCottura: 14
+  bruciaDopo: 10
+  risultato: {fileID: 8985827276210082620, guid: d3346b17e76b5a14f8c9eaa15eec6ebc, type: 3}
+  porzioni: 0
+  colore: {r: 0.9, g: 0.5, b: 0.15, a: 1}

@@ -1,0 +1,68 @@
+SAGRA - SISTEMA CUCINA
+======================
+Metti questa cartella in Assets/Scripts/Cucina
+
+COMANDI
+  E                   interagisci (prendi, butta dentro, friggi, alza/cala cestello, servi)
+  Tieni SINISTRO      sul calderone che cuoce: impugni il mestolo. GIRA IL MOUSE IN CERCHIO
+  Q                   posa quello che hai in mano
+  Tieni DESTRO        carica il lancio, rilascia per lanciare (per tirare roba agli amici)
+
+UNA COSA IN MANO ALLA VOLTA. Niente inventario.
+
+----------------------------------------------------------------
+1) PLAYER  (Assets/Prefabs/Player.prefab)
+----------------------------------------------------------------
+- Aggiungi il componente ManiGiocatore
+- TOGLI (o disattiva) PlayerInteraction: il vecchio sistema usa gli stessi tasti
+- Nel FirstPersonController, all'inizio della parte che gira la visuale col mouse, aggiungi:
+      if (ManiGiocatore.BloccaVisuale) return;
+  (mentre giri il mestolo il mouse serve per mescolare, non per guardarsi intorno)
+  Se la parte del mouse e' in mezzo ad altro codice, mettila dentro un
+      if (!ManiGiocatore.BloccaVisuale) { ... }
+
+----------------------------------------------------------------
+2) INGREDIENTI E PIATTI (un prefab per ognuno)
+----------------------------------------------------------------
+Su ogni prefab: il modello + Collider + Rigidbody + NetworkObject
+               + ClientNetworkTransform + Ingrediente
+- NON mettere NetworkRigidbody (la fisica la gestisce Ingrediente)
+- Ingrediente: id minuscolo (patata, carota, cipolla, carne...) e nome ("Patata")
+- Per i piatti pronti (Zuppa, Patatine...) spunta "Piatto"
+- IMPORTANTE: aggiungi TUTTI questi prefab alla lista "Network Prefabs" del Network Manager,
+  altrimenti online non compaiono
+
+----------------------------------------------------------------
+3) RICETTE
+----------------------------------------------------------------
+Project -> tasto destro -> Create -> SAGRA -> Ricetta
+- Zuppa: ingredienti [carota, cipolla, patata], risultato = prefab Zuppa, colore arancio
+- Patatine: ingredienti [patata] (UNO solo), risultato = prefab Patatine
+  (le ricette con un solo ingrediente vanno nella friggitrice)
+
+----------------------------------------------------------------
+4) POSTAZIONI IN SCENA (ognuna ha bisogno di Collider + NetworkObject)
+----------------------------------------------------------------
+CASSA:        una cassa + CassaIngredienti -> trascina il prefab (es. Patata) e scrivi il nome
+CALDERONE:    il pentolone + Calderone -> trascina le ricette nella lista
+              Seleziona il calderone: vedi due cerchi (azzurro = fondo, giallo = pieno).
+              Sistema "Centro", "Raggio", "Altezza Vuoto/Pieno" finche' i cerchi stanno dentro la pentola.
+              Il liquido e il mestolo li crea lui. Se il vostro modello ha gia' un mestolo, trascinalo in "Mestolo".
+FRIGGITRICE:  il modello + Friggitrice -> trascina il cestello (oggetto figlio) in "Cestello"
+              e le ricette da un ingrediente. "Alza Da Sola" = modalita' facile.
+              Se non hai un cestello separato funziona lo stesso, senza animazione.
+CONSEGNA:     un bancone + PuntoServizio. Nell'evento "Al Servito Semplice" collega il GameManager
+              (es. la funzione che aggiunge punti). Spunta "Cestino" per farne un bidone.
+
+Suoni (opzionali): su calderone e friggitrice c'e' posto per un AudioSource in loop (bollore,
+sfrigolio) e un clip "plop" quando butti dentro qualcosa.
+
+----------------------------------------------------------------
+COME FUNZIONA IL CALDERONE
+----------------------------------------------------------------
+- Butti dentro gli ingredienti: il livello sale, parte il bollore
+- Se NON mescoli: cuoce lentissimo e la barra "Fondo" si riempie (si attacca). Piena = BRUCIATO
+- Se giri il mouse in cerchio: cuoce a velocita' piena, il mestolo e il liquido girano
+- Pronto: E a mani vuote = prendi una porzione (il livello scende)
+- Se lo lasci pronto troppo a lungo: brucia. Bruciato: E = svuota
+- Avvicinandoti compare la finestrella: ingredienti dentro, ricetta, cosa manca, barre

@@ -214,11 +214,6 @@ make_material("cenere",     (0.16, 0.15, 0.14))
 make_material("brace",      (1.00, 0.30, 0.04), emit=4.0)
 make_material("fiamma",     (1.00, 0.45, 0.05), emit=5.0)
 make_material("fiamma_core", (1.00, 0.86, 0.25), emit=6.0)
-make_material("minestra",   (0.88, 0.56, 0.16))
-make_material("bolle",      (0.97, 0.75, 0.35))
-make_material("carota",     (0.95, 0.45, 0.08))
-make_material("erbe",       (0.25, 0.55, 0.15))
-make_material("legno",      (0.72, 0.52, 0.30))
 
 # --- Focolare: cenere, cerchio di pietre, ciocchi, braci e fiamme ---
 cyl("Cenere", (0, 0, 0.01), 0.5, 0.02, "cenere", verts=12)
@@ -252,27 +247,7 @@ for side, s in (("Dx", 1), ("Sx", -1)):
     ring("Orecchia_" + side, (s * 0.41, 0, 0.8), 0.055, 0.016, "ferro", rot=(math.pi / 2, 0, 0), segments=8)
 ring("Manico", (0, 0, 0.86), 0.43, 0.015, "catena", rot=(math.pi / 2, 0, 0), segments=16)
 
-# Minestra che bolle, con pezzi di carota ed erbe
-cyl("Minestra", (0, 0, 0.845), 0.35, 0.02, "minestra", verts=12)
-for i in range(6):
-    a = random.uniform(0, 2 * math.pi)
-    d = random.uniform(0.0, 0.26)
-    ball("Bolla_%d" % (i + 1), (d * math.cos(a), d * math.sin(a), 0.858), random.uniform(0.025, 0.05), "bolle",
-         scale=(1, 1, 0.6))
-for i in range(4):
-    a = random.uniform(0, 2 * math.pi)
-    d = random.uniform(0.08, 0.27)
-    box("Carota_%d" % (i + 1), (d * math.cos(a), d * math.sin(a), 0.86), (0.05, 0.05, 0.025), "carota",
-        rot=(0, 0, a), bevel=0.006)
-for i in range(4):
-    a = random.uniform(0, 2 * math.pi)
-    d = random.uniform(0.05, 0.25)
-    box("Erba_%d" % (i + 1), (d * math.cos(a), d * math.sin(a), 0.858), (0.06, 0.025, 0.01), "erbe",
-        rot=(0, 0, a), bevel=0.0)
-
-# Mestolo appoggiato dentro
-stick("Mestolo", (0.08, -0.08, 0.82), (0.36, -0.36, 1.2), 0.022, "legno")
-ball("Mestolo_testa", (0.06, -0.06, 0.84), 0.07, "legno", scale=(1, 1, 0.45))
+# (minestra e mestolo ora sono animati in Unity dal componente Calderone)
 
 # --- Treppiede di rami legati con la corda ---
 apex = (0, 0, 1.72)
