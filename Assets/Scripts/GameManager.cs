@@ -45,26 +45,16 @@ public class GameManager : NetworkBehaviour
         if (IsServer) Score.Value += amount;
     }
 
-    void OnGUI()
+    // RIGIOCA dalla schermata di fine serata (solo chi ha creato la partita)
+    [Rpc(SendTo.Server)]
+    public void RichiediRiavvioRpc(RpcParams p = default)
     {
-        if (!IsSpawned) return;
-
-        var style = new GUIStyle(GUI.skin.label) { fontSize = 28, alignment = TextAnchor.UpperCenter };
-        style.normal.textColor = Color.white;
-
-        int seconds = Mathf.CeilToInt(TimeLeft.Value);
-        string time = $"{seconds / 60}:{seconds % 60:00}";
-        GUI.Label(new Rect(0, 10, Screen.width, 40), $"Punteggio: {Score.Value}     Tempo: {time}", style);
-
-        // Mirino al centro
-        var cross = new GUIStyle(style) { alignment = TextAnchor.MiddleCenter, fontSize = 24 };
-        GUI.Label(new Rect(Screen.width / 2f - 20, Screen.height / 2f - 20, 40, 40), "+", cross);
-
-        if (!Playing.Value)
-        {
-            var big = new GUIStyle(style) { fontSize = 48, alignment = TextAnchor.MiddleCenter };
-            GUI.Label(new Rect(0, Screen.height / 2f - 60, Screen.width, 80),
-                      $"FINE SERATA! Punteggio: {Score.Value}", big);
-        }
+        if (p.Receive.SenderClientId != Unity.Netcode.NetworkManager.ServerClientId) return;
+        Score.Value = 0;
+        TimeLeft.Value = matchDuration;
+        Playing.Value = true;
+        if (GestoreClienti.Istanza != null) GestoreClienti.Istanza.ServerReset();
     }
+
+    // punteggio, tempo, mirino e fine serata ora li disegna HUDPartita
 }

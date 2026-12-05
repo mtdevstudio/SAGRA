@@ -39,6 +39,9 @@ public class GestoreClienti : NetworkBehaviour
     public int bonusVelocita = 5;
     public int penalita = 5;
 
+    public NetworkVariable<int> serviti = new NetworkVariable<int>();
+    public NetworkVariable<int> arrabbiati = new NetworkVariable<int>();
+
     readonly List<ClienteNPC> fila = new List<ClienteNPC>();
     float timer, tempo;
 
@@ -90,6 +93,7 @@ public class GestoreClienti : NetworkBehaviour
     public void Servito(ClienteNPC c)
     {
         fila.Remove(c);
+        serviti.Value++;
         var gm = GameManager.Instance;
         if (gm != null) gm.AddScore(premio + Mathf.RoundToInt(bonusVelocita * c.pazienza.Value));
     }
@@ -97,8 +101,20 @@ public class GestoreClienti : NetworkBehaviour
     public void Arrabbiato(ClienteNPC c)
     {
         fila.Remove(c);
+        arrabbiati.Value++;
         var gm = GameManager.Instance;
         if (gm != null) gm.AddScore(-penalita);
+    }
+
+    // nuova serata (RIGIOCA)
+    public void ServerReset()
+    {
+        foreach (var c in fila) if (c != null) c.VaiVia();
+        fila.Clear();
+        serviti.Value = 0;
+        arrabbiati.Value = 0;
+        tempo = 0f;
+        timer = primoClienteDopo;
     }
 
     // il cliente in fila che vuole questo piatto (il piu' vicino al bancone). Funziona anche sui client.
