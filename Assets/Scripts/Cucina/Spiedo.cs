@@ -277,7 +277,7 @@ public class Spiedo : NetworkBehaviour, IInteragibile, IMescolabile
 
     Transform Prim(Transform parent, PrimitiveType tipo, Vector3 pos, Vector3 scala, Color col, Vector3 euler = default)
     {
-        var g = GameObject.CreatePrimitive(tipo);
+        var g = Primitiva.Crea(tipo);
         Destroy(g.GetComponent<Collider>());
         g.transform.SetParent(parent, false);
         g.transform.localPosition = pos;

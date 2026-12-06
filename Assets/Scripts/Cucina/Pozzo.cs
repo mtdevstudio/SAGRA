@@ -213,7 +213,7 @@ public class Pozzo : NetworkBehaviour, IInteragibile, IMescolabile
         }
         if (vis == null)
         {
-            vis = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+            vis = Primitiva.Crea(PrimitiveType.Cylinder);
             Destroy(vis.GetComponent<Collider>());
             vis.transform.localScale = new Vector3(0.25f, 0.13f, 0.25f);
             vis.GetComponent<Renderer>().material.color = new Color(0.45f, 0.3f, 0.16f);
@@ -222,7 +222,7 @@ public class Pozzo : NetworkBehaviour, IInteragibile, IMescolabile
         secchio = vis.transform;
         secchio.SetParent(transform, true);
 
-        var cg = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+        var cg = Primitiva.Crea(PrimitiveType.Cylinder);
         Destroy(cg.GetComponent<Collider>());
         cg.name = "Corda";
         cg.GetComponent<Renderer>().material.color = new Color(0.6f, 0.5f, 0.32f);
@@ -231,7 +231,7 @@ public class Pozzo : NetworkBehaviour, IInteragibile, IMescolabile
         corda.SetParent(transform, true);
 
         // l'acqua dentro il pozzo (prima si vedeva il pavimento)
-        var ag = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+        var ag = Primitiva.Crea(PrimitiveType.Cylinder);
         Destroy(ag.GetComponent<Collider>());
         ag.name = "AcquaDelPozzo";
         var mat = ag.GetComponent<Renderer>().material;
@@ -243,7 +243,7 @@ public class Pozzo : NetworkBehaviour, IInteragibile, IMescolabile
         acquaT.localPosition = acqua;
         acquaT.localScale = new Vector3(raggioAcqua * 2f / ls.x, 0.01f / ls.y, raggioAcqua * 2f / ls.z);
         // fondo scuro sotto l'acqua: sembra profondo
-        var buio = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+        var buio = Primitiva.Crea(PrimitiveType.Cylinder);
         Destroy(buio.GetComponent<Collider>());
         buio.name = "BuioDelPozzo";
         buio.GetComponent<Renderer>().material.color = new Color(0.02f, 0.03f, 0.04f);

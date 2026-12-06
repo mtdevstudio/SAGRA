@@ -150,7 +150,7 @@ public class Tagliere : NetworkBehaviour, IInteragibile, IMescolabile, IGestoSuG
         int n = Vuoto ? 0 : 1 + Mathf.FloorToInt(Mathf.Clamp01(progresso.Value) * 6.99f);
         while (pezzi.Count < 8)
         {
-            var c = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            var c = Primitiva.Crea(PrimitiveType.Cube);
             Destroy(c.GetComponent<Collider>());
             c.transform.SetParent(contPezzi, false);
             c.GetComponent<Renderer>().shadowCastingMode = ShadowCastingMode.Off;
@@ -276,13 +276,13 @@ public class Tagliere : NetworkBehaviour, IInteragibile, IMescolabile, IGestoSuG
             return;
         }
         coltello = new GameObject("Coltello").transform;
-        var lama = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        var lama = Primitiva.Crea(PrimitiveType.Cube);
         Destroy(lama.GetComponent<Collider>());
         lama.transform.SetParent(coltello, false);
         lama.transform.localScale = new Vector3(0.012f, 0.06f, 0.22f);
         lama.transform.localPosition = new Vector3(0f, 0f, 0.08f);
         lama.GetComponent<Renderer>().material.color = new Color(0.78f, 0.8f, 0.82f);
-        var manico = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        var manico = Primitiva.Crea(PrimitiveType.Cube);
         Destroy(manico.GetComponent<Collider>());
         manico.transform.SetParent(coltello, false);
         manico.transform.localScale = new Vector3(0.025f, 0.035f, 0.12f);

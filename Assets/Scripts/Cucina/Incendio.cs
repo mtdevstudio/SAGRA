@@ -136,7 +136,7 @@ public class Incendio : NetworkBehaviour
         Color[] col = { new Color(1f, 0.85f, 0.25f), new Color(1f, 0.55f, 0.1f), new Color(0.95f, 0.3f, 0.08f) };
         for (int i = 0; i < 7; i++)
         {
-            var g = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+            var g = Primitiva.Crea(PrimitiveType.Sphere);
             Destroy(g.GetComponent<Collider>());
             g.transform.SetParent(radice, false);
             var r = g.GetComponent<Renderer>();

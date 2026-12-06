@@ -20,7 +20,7 @@ public class EffettiPentola : MonoBehaviour
     P Nuova(List<P> pool)
     {
         foreach (var p in pool) if (!p.t.gameObject.activeSelf) return p;
-        var s = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+        var s = Primitiva.Crea(PrimitiveType.Sphere);
         Destroy(s.GetComponent<Collider>());
         s.transform.SetParent(transform, false);
         var r = s.GetComponent<Renderer>();

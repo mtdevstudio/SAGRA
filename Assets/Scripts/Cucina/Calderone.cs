@@ -104,7 +104,7 @@ public class Calderone : NetworkBehaviour, IInteragibile, IMescolabile
         preparato = true;
         if (liquido == null)
         {
-            var c = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+            var c = Primitiva.Crea(PrimitiveType.Cylinder);
             Destroy(c.GetComponent<Collider>());
             c.name = "Liquido";
             liquido = c.transform;
@@ -126,13 +126,13 @@ public class Calderone : NetworkBehaviour, IInteragibile, IMescolabile
         root.localScale = new Vector3(1f / ls.x, 1f / ls.y, 1f / ls.z);
         var legno = new Color(0.55f, 0.36f, 0.2f);
         // pivot = paletta (sta nel liquido), il manico sale da li'
-        var manico = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+        var manico = Primitiva.Crea(PrimitiveType.Cylinder);
         Destroy(manico.GetComponent<Collider>());
         manico.transform.SetParent(root, false);
         manico.transform.localScale = new Vector3(0.032f, 0.36f, 0.032f);
         manico.transform.localPosition = new Vector3(0f, 0.36f, 0f);
         manico.GetComponent<Renderer>().material.color = legno;
-        var paletta = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+        var paletta = Primitiva.Crea(PrimitiveType.Sphere);
         Destroy(paletta.GetComponent<Collider>());
         paletta.transform.SetParent(root, false);
         paletta.transform.localScale = new Vector3(0.12f, 0.05f, 0.1f);
@@ -159,7 +159,7 @@ public class Calderone : NetworkBehaviour, IInteragibile, IMescolabile
         int serve = Mathf.Min(l.Count * 3, 12);
         while (pezzi.Count < serve)
         {
-            var c = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            var c = Primitiva.Crea(PrimitiveType.Cube);
             Destroy(c.GetComponent<Collider>());
             c.transform.SetParent(contPezzi, false);
             c.transform.localScale = Vector3.one * Random.Range(0.035f, 0.055f);
