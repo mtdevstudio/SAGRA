@@ -70,8 +70,6 @@ public static class SagraMontaCucina
         // ---------------- PLAYER ----------------
         var proot = PrefabUtility.LoadPrefabContents(PlayerPath);
         if (proot.GetComponent<ManiGiocatore>() == null) proot.AddComponent<ManiGiocatore>();
-        var pi = proot.GetComponent<PlayerInteraction>();
-        if (pi != null) pi.enabled = false;
         PrefabUtility.SaveAsPrefabAsset(proot, PlayerPath);
         PrefabUtility.UnloadPrefabContents(proot);
 
@@ -79,7 +77,7 @@ public static class SagraMontaCucina
         // spegni il vecchio sistema (patate fisiche e zona olio)
         foreach (var go in scene.GetRootGameObjects())
         {
-            if (go.name.StartsWith("Patata") && go.GetComponentInChildren<Grabbable>(true) != null) go.SetActive(false);
+            if (go.name.StartsWith("Patata") && go.GetComponentInChildren<Ingrediente>(true) == null) go.SetActive(false);
             if (go.name == "ZonaOlio") go.SetActive(false);
         }
 
@@ -124,7 +122,6 @@ public static class SagraMontaCucina
             col.isTrigger = false;
             var cons = cubo.GetComponent<ConsegnaAlCliente>();
             if (cons == null) cons = cubo.AddComponent<ConsegnaAlCliente>();
-            cons.cliente = Object.FindAnyObjectByType<Customer>();
             EditorUtility.SetDirty(cubo);
         }
 
@@ -194,7 +191,7 @@ public static class SagraMontaCucina
         // il vecchio cavaliere fisso va in pensione
         Vector3 bancone = new Vector3(0.8f, 0f, 7f);
         foreach (var go in scene.GetRootGameObjects())
-            if (go.name == "Cliente" && go.GetComponent<Customer>() != null)
+            if (go.name == "Cliente" && go.GetComponent<ClienteNPC>() == null)
             {
                 bancone = new Vector3(go.transform.position.x, 0f, go.transform.position.z);
                 go.SetActive(false);
@@ -222,7 +219,7 @@ public static class SagraMontaCucina
     }
 
     // ------------------------------------------------------------------
-    static void Cassa(string nome, GameObject prefab, string etichetta, Vector3 pos, Color col)
+    internal static void Cassa(string nome, GameObject prefab, string etichetta, Vector3 pos, Color col)
     {
         if (GameObject.Find(nome) != null) return;
         var c = new GameObject(nome);
@@ -239,7 +236,7 @@ public static class SagraMontaCucina
         ci.nome = etichetta;
     }
 
-    static GameObject Ingr(string file, string id, string nome, bool piatto, float dimensione, System.Action<Transform> visuale)
+    internal static GameObject Ingr(string file, string id, string nome, bool piatto, float dimensione, System.Action<Transform> visuale)
     {
         string path = $"{Dir}/{file}.prefab";
         var esiste = AssetDatabase.LoadAssetAtPath<GameObject>(path);
@@ -286,13 +283,13 @@ public static class SagraMontaCucina
         g.transform.SetParent(t, false);
     }
 
-    static void Ciotola(Transform t, Color cibo, string nomeMat)
+    internal static void Ciotola(Transform t, Color cibo, string nomeMat)
     {
         Prim(t, PrimitiveType.Cylinder, Vector3.zero, new Vector3(0.2f, 0.04f, 0.2f), new Color(0.45f, 0.28f, 0.15f), "LegnoCiotola");
         Prim(t, PrimitiveType.Cylinder, new Vector3(0, 0.035f, 0), new Vector3(0.17f, 0.005f, 0.17f), cibo, nomeMat);
     }
 
-    static Ricetta Ric(string file, string nome, string[] ingr, float tempo, float brucia, GameObject res, Color col)
+    internal static Ricetta Ric(string file, string nome, string[] ingr, float tempo, float brucia, GameObject res, Color col)
     {
         string path = $"{RicDir}/{file}.asset";
         var r = AssetDatabase.LoadAssetAtPath<Ricetta>(path);
@@ -308,7 +305,7 @@ public static class SagraMontaCucina
         return r;
     }
 
-    static void RegistraNetwork(GameObject pf)
+    internal static void RegistraNetwork(GameObject pf)
     {
         foreach (var g in AssetDatabase.FindAssets("t:NetworkPrefabsList"))
         {
@@ -323,7 +320,7 @@ public static class SagraMontaCucina
         Debug.LogWarning("[SAGRA] Nessuna Network Prefabs List trovata: aggiungi a mano " + pf.name);
     }
 
-    static Transform Prim(Transform p, PrimitiveType tipo, Vector3 pos, Vector3 scala, Color col, string mat, Vector3 euler = default)
+    internal static Transform Prim(Transform p, PrimitiveType tipo, Vector3 pos, Vector3 scala, Color col, string mat, Vector3 euler = default)
     {
         var g = GameObject.CreatePrimitive(tipo);
         Object.DestroyImmediate(g.GetComponent<Collider>());
@@ -336,7 +333,7 @@ public static class SagraMontaCucina
         return g.transform;
     }
 
-    static Material Mat(string nome, Color c)
+    internal static Material Mat(string nome, Color c)
     {
         string path = $"{MatDir}/{nome}.mat";
         var m = AssetDatabase.LoadAssetAtPath<Material>(path);
@@ -348,7 +345,7 @@ public static class SagraMontaCucina
         return m;
     }
 
-    static Bounds Limiti(GameObject g)
+    internal static Bounds Limiti(GameObject g)
     {
         var rs = g.GetComponentsInChildren<Renderer>(true);
         if (rs.Length == 0) return new Bounds(g.transform.position, Vector3.one * 0.1f);
@@ -357,5 +354,5 @@ public static class SagraMontaCucina
         return b;
     }
 
-    static Vector3 Div(Vector3 a, Vector3 b) => new Vector3(a.x / b.x, a.y / b.y, a.z / b.z);
+    internal static Vector3 Div(Vector3 a, Vector3 b) => new Vector3(a.x / b.x, a.y / b.y, a.z / b.z);
 }

@@ -56,7 +56,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.13, y: 0.103531405, z: 0.09904932}
+  m_Size: {x: 0.10000001, y: 0.13, z: 0.113333344}
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!54 &2906724287782525313
 Rigidbody:
@@ -97,7 +97,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  GlobalObjectIdHash: 1942972597
+  GlobalObjectIdHash: 3419937683
   InScenePlacedSourceGlobalObjectIdHash: 0
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
@@ -174,6 +174,8 @@ MonoBehaviour:
   id: patata
   nome: Patata
   piatto: 0
+  utensile: 0
+  colore: {r: 1, g: 1, b: 1, a: 0}
   offsetInMano: {x: 0, y: 0, z: 0}
   rotazioneInMano: {x: 0, y: 0, z: 0}
   possessore:
@@ -206,14 +208,14 @@ Transform:
   m_GameObject: {fileID: 8629826409891259238}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.0017864257, y: -0.05669407, z: -0.0024313703}
-  m_LocalScale: {x: 0.48600942, y: 0.48600942, z: 0.48600942}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0.13, y: 0.13, z: 0.13}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 6273343834387115234}
+  - {fileID: 6390824721999023896}
   m_Father: {fileID: 2821527896736605923}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &5802287269716593417
+--- !u!1001 &6861933618016823539
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -221,57 +223,73 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 7158268995983016474}
     m_Modifications:
-    - target: {fileID: -8679921383154817045, guid: 91fe26f6a8db4034f9b265b6986f92e5, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 42193d18a6ab34b40a6963480e76f36e, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.2820513
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 42193d18a6ab34b40a6963480e76f36e, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.2820513
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 42193d18a6ab34b40a6963480e76f36e, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1.2820513
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 42193d18a6ab34b40a6963480e76f36e, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.0036756992
+      value: -0.0629468
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 91fe26f6a8db4034f9b265b6986f92e5, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 42193d18a6ab34b40a6963480e76f36e, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.116652206
+      value: 0.004536569
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 91fe26f6a8db4034f9b265b6986f92e5, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 42193d18a6ab34b40a6963480e76f36e, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.005002726
+      value: 0.000000029802322
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 91fe26f6a8db4034f9b265b6986f92e5, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 42193d18a6ab34b40a6963480e76f36e, type: 3}
       propertyPath: m_LocalRotation.w
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 91fe26f6a8db4034f9b265b6986f92e5, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 42193d18a6ab34b40a6963480e76f36e, type: 3}
       propertyPath: m_LocalRotation.x
+      value: 0.000000021855694
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 42193d18a6ab34b40a6963480e76f36e, type: 3}
+      propertyPath: m_LocalRotation.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 91fe26f6a8db4034f9b265b6986f92e5, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 91fe26f6a8db4034f9b265b6986f92e5, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 42193d18a6ab34b40a6963480e76f36e, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 91fe26f6a8db4034f9b265b6986f92e5, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 42193d18a6ab34b40a6963480e76f36e, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 91fe26f6a8db4034f9b265b6986f92e5, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 42193d18a6ab34b40a6963480e76f36e, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 91fe26f6a8db4034f9b265b6986f92e5, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 42193d18a6ab34b40a6963480e76f36e, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 919132149155446097, guid: 91fe26f6a8db4034f9b265b6986f92e5, type: 3}
+    - target: {fileID: -7511558181221131132, guid: 42193d18a6ab34b40a6963480e76f36e, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 7b58792bea53d9f479f7e4e3c7b824d4, type: 2}
+    - target: {fileID: 919132149155446097, guid: 42193d18a6ab34b40a6963480e76f36e, type: 3}
       propertyPath: m_Name
-      value: Patata_Intera
+      value: food_ingredient_potato
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 91fe26f6a8db4034f9b265b6986f92e5, type: 3}
---- !u!4 &6273343834387115234 stripped
+  m_SourcePrefab: {fileID: 100100000, guid: 42193d18a6ab34b40a6963480e76f36e, type: 3}
+--- !u!4 &6390824721999023896 stripped
 Transform:
-  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 91fe26f6a8db4034f9b265b6986f92e5, type: 3}
-  m_PrefabInstance: {fileID: 5802287269716593417}
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 42193d18a6ab34b40a6963480e76f36e, type: 3}
+  m_PrefabInstance: {fileID: 6861933618016823539}
   m_PrefabAsset: {fileID: 0}

@@ -21,6 +21,8 @@ public class ClienteNPC : NetworkBehaviour, IInteragibile
     public NetworkVariable<FixedString64Bytes> nomeOrdine = new NetworkVariable<FixedString64Bytes>();
     public NetworkVariable<float> pazienza = new NetworkVariable<float>(1f);
     public NetworkVariable<byte> stato = new NetworkVariable<byte>();
+    public NetworkVariable<bool> vip = new NetworkVariable<bool>();
+    public bool Vip => vip.Value;
 
     // solo server
     [HideInInspector] public Vector3 destinazione;
@@ -30,6 +32,8 @@ public class ClienteNPC : NetworkBehaviour, IInteragibile
 
     // grafica
     Transform modello;
+    Animator anim;
+    float velLiscia;
     Vector3 modelloBase, posPrec;
     float passo, tEmote = -10f;
     Canvas fumetto;
@@ -42,8 +46,9 @@ public class ClienteNPC : NetworkBehaviour, IInteragibile
     public Stato S => (Stato)stato.Value;
 
     // chiamato dal gestore PRIMA dello spawn
-    public void Prepara(GestoreClienti g, string idPiatto, string nome, float secondiPazienza, Vector3 puntoUscita)
+    public void Prepara(GestoreClienti g, string idPiatto, string nome, float secondiPazienza, Vector3 puntoUscita, bool eVip = false)
     {
+        vipIniziale = eVip;
         gestore = g;
         idIniziale = idPiatto;          // le NetworkVariable si scrivono solo dopo lo spawn
         nomeIniziale = nome;
@@ -53,6 +58,8 @@ public class ClienteNPC : NetworkBehaviour, IInteragibile
     }
 
     string idIniziale, nomeIniziale;
+    bool vipIniziale;
+    Text corona;
 
     public override void OnNetworkSpawn()
     {
@@ -62,10 +69,14 @@ public class ClienteNPC : NetworkBehaviour, IInteragibile
             nomeOrdine.Value = new FixedString64Bytes(nomeIniziale);
             pazienza.Value = 1f;
             stato.Value = (byte)Stato.Arriva;
+            vip.Value = vipIniziale;
         }
         Tutti.Add(this);
         modello = transform.Find("Modello");
         if (modello != null) modelloBase = modello.localPosition;
+        anim = GetComponentInChildren<Animator>();
+        if (anim != null && anim.runtimeAnimatorController == null)
+            anim.runtimeAnimatorController = Resources.Load<RuntimeAnimatorController>("SAGRA/Personaggio");
         posPrec = transform.position;
         CreaFumetto();
     }
@@ -128,7 +139,7 @@ public class ClienteNPC : NetworkBehaviour, IInteragibile
 
     // ------------------------------------------------------------------ SERVIRE
     public bool VuoleQuesto(Ingrediente ing) =>
-        S == Stato.Aspetta && ing != null && ing.piatto && ing.id == ordine.Value.ToString();
+        (S == Stato.Aspetta || S == Stato.Arriva) && ing != null && ing.piatto && ing.id == ordine.Value.ToString();
 
     public string Testo(ManiGiocatore m)
     {
@@ -154,7 +165,18 @@ public class ClienteNPC : NetworkBehaviour, IInteragibile
         var p = transform.position;
         float v = (p - posPrec).magnitude / Mathf.Max(Time.deltaTime, 0.0001f);
         posPrec = p;
-        if (modello != null)
+        if (anim != null)
+        {
+            // personaggio con scheletro: animazioni vere
+            velLiscia = Mathf.Lerp(velLiscia, v, Time.deltaTime * 10f);
+            anim.SetFloat("Velocita", velLiscia);
+            if (modello != null)
+            {
+                float rabbia = S == Stato.Aspetta && pazienza.Value < 0.3f ? Mathf.Sin(Time.time * 30f) * 2f : 0f;
+                modello.localRotation = Quaternion.Euler(0f, 0f, rabbia);
+            }
+        }
+        else if (modello != null)
         {
             if (v > 0.2f) passo += Time.deltaTime * 11f;
             else passo = Mathf.MoveTowards(passo, Mathf.Round(passo / Mathf.PI) * Mathf.PI, Time.deltaTime * 6f);
@@ -180,13 +202,25 @@ public class ClienteNPC : NetworkBehaviour, IInteragibile
             fumettoRt.sizeDelta = new Vector2(w, 70f);
             float pulsa = pz < 0.25f && S == Stato.Aspetta ? 1f + Mathf.Sin(Time.time * 12f) * 0.06f : 1f;
             fumettoRt.localScale = Vector3.one * pulsa;
+            corona.gameObject.SetActive(Vip);
+            if (Vip) corona.rectTransform.anchoredPosition = new Vector2(0f, 62f + Mathf.Sin(Time.time * 3f) * 4f);
         }
 
         // emote quando se ne va
         if (stato.Value != statoPrec)
         {
-            if (S == Stato.Contento) { testoEmote.text = Random.value < 0.5f ? "BUONOOO!" : "GRAZIE!"; testoEmote.color = UIStile.Verde; tEmote = Time.time; }
-            if (S == Stato.Arrabbiato) { testoEmote.text = Random.value < 0.5f ? "VERGOGNA!" : "MAI PIU'!"; testoEmote.color = UIStile.Rosso; tEmote = Time.time; }
+            if (anim != null && S == Stato.Contento) anim.SetTrigger("Contento");
+            if (anim != null && S == Stato.Arrabbiato) anim.SetTrigger("Arrabbiato");
+            if (S == Stato.Contento)
+            {
+                testoEmote.text = Vip ? (Random.value < 0.5f ? "DEGNO DEL RE!" : "LAUTA MANCIA!") : (Random.value < 0.5f ? "BUONOOO!" : "GRAZIE!");
+                testoEmote.color = Vip ? UIStile.Giallo : UIStile.Verde; tEmote = Time.time;
+            }
+            if (S == Stato.Arrabbiato)
+            {
+                testoEmote.text = Vip ? (Random.value < 0.5f ? "ALLA GOGNA!" : "TUTTI IN PRIGIONE!") : (Random.value < 0.5f ? "VERGOGNA!" : "MAI PIU'!");
+                testoEmote.color = UIStile.Rosso; tEmote = Time.time;
+            }
             statoPrec = stato.Value;
         }
         float te = Time.time - tEmote;
@@ -230,6 +264,16 @@ public class ClienteNPC : NetworkBehaviour, IInteragibile
         anello = Img(cont, UIStile.Anello(), UIStile.Verde, new Vector2(40, 0), 54);
         anello.type = Image.Type.Filled; anello.fillMethod = Image.FillMethod.Radial360; anello.fillOrigin = (int)Image.Origin360.Top;
         pallino = Img(cont, UIStile.Cerchio(), Color.white, new Vector2(40, 0), 28);
+
+        // etichetta VIP sopra il fumetto (solo per il sovrano)
+        corona = UIStile.Testo(cont, "VIP", 34, UIStile.Giallo, TextAnchor.MiddleCenter);
+        corona.text = "* OSPITE VIP *  paga di piu'!";
+        var crt = corona.rectTransform;
+        crt.anchorMin = crt.anchorMax = new Vector2(0.5f, 0.5f);
+        crt.sizeDelta = new Vector2(500, 50);
+        var oc = corona.gameObject.AddComponent<Outline>();
+        oc.effectColor = new Color(0.25f, 0.12f, 0.02f, 1f); oc.effectDistance = new Vector2(3, -3);
+        corona.gameObject.SetActive(false);
 
         testoOrdine = UIStile.Testo(cont, "Testo", 30, UIStile.Crema, TextAnchor.MiddleLeft);
         var tr = testoOrdine.rectTransform;

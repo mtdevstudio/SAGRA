@@ -5,8 +5,11 @@ using UnityEngine.InputSystem;
 #endif
 
 // Va sul prefab del Player (al posto di PlayerInteraction).
-//  E            = interagisci (prendi, metti, servi, alza/cala cestello...)
-//  Tasto sinistro tenuto sul calderone = afferri il mestolo e giri: muovi il mouse IN CERCHIO
+//  E            = interagisci (prendi, metti, servi, prendi l'acqua al pozzo...)
+//  Tasto sinistro tenuto su una postazione = la lavori:
+//      calderone / spiedo = muovi il mouse IN CERCHIO (mestolo / manovella)
+//      tagliere           = muovi il mouse SU E GIU' (coltello)
+//  Se corri sopra il cibo per terra, scivoli (e ti cade quello che hai in mano)
 //  Q            = posa l'oggetto davanti a te
 //  Tasto destro = tieni premuto per caricare, rilascia per lanciare
 public class ManiGiocatore : NetworkBehaviour
@@ -29,6 +32,8 @@ public class ManiGiocatore : NetworkBehaviour
     [Header("Mescolare")]
     [Tooltip("Gradi al secondo di 'giro col mouse' che valgono mescolata al 100%")]
     public float giriPerVelocitaMax = 600f;
+    [Tooltip("Pixel al secondo di mouse su-giu' che valgono taglio al 100%")]
+    public float taglioPerVelocitaMax = 1500f;
 
     public NetworkVariable<ulong> oggettoId = new NetworkVariable<ulong>(NESSUNO);
 
@@ -39,6 +44,10 @@ public class ManiGiocatore : NetworkBehaviour
     bool mescolando;
     float angoloPrec, accumGiro, inviaTimer, velMescolata;
     Vector3 manoBase;
+    bool gestoSuGiu;
+    float tScivolata = -10f;
+    readonly Collider[] vicini = new Collider[16];
+    FirstPersonController fpc;
 
     public Ingrediente InMano
     {
@@ -63,6 +72,7 @@ public class ManiGiocatore : NetworkBehaviour
         }
         if (mano != null) manoBase = mano.localPosition;
         prompt = PromptInterazione.Crea();
+        fpc = GetComponent<FirstPersonController>();
     }
 
     public override void OnNetworkDespawn()
@@ -90,8 +100,9 @@ public class ManiGiocatore : NetworkBehaviour
         var mesc = mirato as IMescolabile;
         string testoMesc = (mesc != null && tenuto == null) ? mesc.TestoMescola(this) : null;
 
-        // --- mescolare (tasto sinistro tenuto + mouse in cerchio)
+        // --- lavorare una postazione (tasto sinistro tenuto + mouse in cerchio o su-giu')
         bool vuoleMescolare = testoMesc != null && SinistroTenuto();
+        if (!mescolando) gestoSuGiu = mirato is IGestoSuGiu;
         if (vuoleMescolare && miratoNo != null) AggiornaMescolata(miratoNo);
         else if (mescolando) FermaMescolata(miratoNo);
 
@@ -99,7 +110,8 @@ public class ManiGiocatore : NetworkBehaviour
         prompt.Pulisci();
         prompt.Mescola(mescolando, velMescolata);
         if (testo != null) prompt.Aggiungi(PromptInterazione.Tasto.E, testo);
-        if (testoMesc != null) prompt.Aggiungi(PromptInterazione.Tasto.MouseSx, "Tieni premuto: " + testoMesc);
+        if (testoMesc != null) prompt.Aggiungi(PromptInterazione.Tasto.MouseSx,
+            (mirato is IGestoSuGiu ? "Tieni premuto e muovi su e giu': " : "Tieni premuto e gira: ") + testoMesc);
         if (testo == null && testoMesc == null && tenuto != null)
         {
             prompt.Aggiungi(PromptInterazione.Tasto.Q, "Posa");
@@ -131,6 +143,36 @@ public class ManiGiocatore : NetworkBehaviour
             }
         }
         else if (caricando) { caricando = false; if (mano) mano.localPosition = manoBase; }
+
+        ControllaScivolata();
+    }
+
+    // ------------------------------------------------------------------
+    // SCIVOLATA: corri sopra il cibo per terra e voli
+    // ------------------------------------------------------------------
+    void ControllaScivolata()
+    {
+        if (fpc == null || Time.time - tScivolata < 2f || !fpc.VaVeloce) return;
+        var piedi = transform.position + Vector3.down * 0.85f;
+        int n = Physics.OverlapSphereNonAlloc(piedi, 0.38f, vicini, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
+        for (int i = 0; i < n; i++)
+        {
+            var ing = vicini[i].GetComponentInParent<Ingrediente>();
+            if (ing == null || ing.Tenuto || ing.InVolo || ing.utensile) continue;
+            tScivolata = Time.time;
+            fpc.Scivola(transform.forward);
+            var t = InMano;
+            if (t != null && t.IsOwner) Rilascia(t, transform.forward * 3.5f + Vector3.up * 3.5f);
+            ScivolataRpc();
+            return;
+        }
+    }
+
+    [Rpc(SendTo.Everyone)]
+    void ScivolataRpc()
+    {
+        var corpo = GetComponent<CorpoGiocatore>();
+        if (corpo != null) corpo.Scivolato();
     }
 
     // ------------------------------------------------------------------
@@ -140,7 +182,8 @@ public class ManiGiocatore : NetworkBehaviour
     {
         if (!mescolando) { mescolando = true; BloccaVisuale = true; accumGiro = 0f; angoloPrec = float.NaN; }
         Vector2 d = DeltaMouse();
-        if (d.sqrMagnitude > 0.5f)
+        if (gestoSuGiu) accumGiro += Mathf.Abs(d.y);          // coltello: conta quanto vai su e giu'
+        else if (d.sqrMagnitude > 0.5f)
         {
             float ang = Mathf.Atan2(d.y, d.x) * Mathf.Rad2Deg;
             if (!float.IsNaN(angoloPrec))
@@ -150,14 +193,16 @@ public class ManiGiocatore : NetworkBehaviour
             }
             angoloPrec = ang;
         }
-        // la mano gira davvero in tondo
-        float t = Time.time * 8f;
-        if (mano) mano.localPosition = manoBase + new Vector3(Mathf.Cos(t), 0f, Mathf.Sin(t)) * 0.06f * Mathf.Clamp01(velMescolata);
+        // la mano gira davvero in tondo (o va su e giu' col coltello)
+        float t = Time.time * (gestoSuGiu ? 14f : 8f);
+        if (mano) mano.localPosition = manoBase + (gestoSuGiu
+            ? new Vector3(0f, Mathf.Abs(Mathf.Sin(t)) * 0.08f, 0f)
+            : new Vector3(Mathf.Cos(t), 0f, Mathf.Sin(t)) * 0.06f) * Mathf.Clamp01(velMescolata);
 
         inviaTimer += Time.deltaTime;
         if (inviaTimer >= 0.1f)
         {
-            velMescolata = Mathf.Clamp01((accumGiro / inviaTimer) / giriPerVelocitaMax);
+            velMescolata = Mathf.Clamp01((accumGiro / inviaTimer) / (gestoSuGiu ? taglioPerVelocitaMax : giriPerVelocitaMax));
             MescolaRpc(pentola.NetworkObjectId, velMescolata);
             accumGiro = 0f;
             inviaTimer = 0f;
@@ -177,8 +222,8 @@ public class ManiGiocatore : NetworkBehaviour
     {
         if (NetworkManager.SpawnManager.SpawnedObjects.TryGetValue(pentolaId, out var no))
         {
-            var c = no.GetComponent<Calderone>();
-            if (c != null && Vector3.Distance(c.transform.position, transform.position) < portata + 3f)
+            var c = no.GetComponent<IMescolabile>();
+            if (c != null && Vector3.Distance(no.transform.position, transform.position) < portata + 3f)
                 c.ServerMescola(velocita);
         }
     }

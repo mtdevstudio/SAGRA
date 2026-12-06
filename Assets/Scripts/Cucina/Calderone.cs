@@ -9,7 +9,7 @@ using UnityEngine;
 //  - Tieni premuto il tasto sinistro e GIRA IL MOUSE IN CERCHIO: impugni il mestolo e mescoli.
 //    Se non mescoli cuoce lentissimo e la zuppa "si attacca" sul fondo: se la barra si riempie, bruciata.
 //  - Quando e' pronta: E a mani vuote = prendi una porzione
-//  - Bruciata: E = svuota
+//  - Bruciata: E = svuota. Se la lasci li' troppo... prende fuoco (serve il secchio del pozzo)
 // Oggetto in scena: modello del pentolone + Collider + NetworkObject + Calderone
 public class Calderone : NetworkBehaviour, IInteragibile, IMescolabile
 {
@@ -38,8 +38,13 @@ public class Calderone : NetworkBehaviour, IInteragibile, IMescolabile
     public float raggio = 0.33f;
     public float altezzaVuoto = 0.5f;
     public float altezzaPieno = 0.84f;
-    public Color coloreAcqua = new Color(0.55f, 0.7f, 0.8f);
+    [Tooltip("Colore del brodo appena butti dentro il primo ingrediente")]
+    public Color coloreAcqua = new Color(0.86f, 0.72f, 0.36f);
     public Color coloreBruciato = new Color(0.12f, 0.1f, 0.08f);
+
+    [Header("Fuoco")]
+    [Tooltip("Secondi da bruciato prima che prenda fuoco (serve un componente Incendio)")]
+    public float secondiPrimaDelFuoco = 6f;
 
     [Header("UI")]
     public string titolo = "Calderone";
@@ -58,6 +63,8 @@ public class Calderone : NetworkBehaviour, IInteragibile, IMescolabile
     NetworkVariable<float> mescolata = new NetworkVariable<float>();
 
     float ultimaMescolata;          // server
+    float tempoBruciato;            // server
+    Incendio incendio;
     float livelloVis, angoloMestolo, giroLiquido;
     bool preparato;
     Renderer liqRend;
@@ -77,9 +84,18 @@ public class Calderone : NetworkBehaviour, IInteragibile, IMescolabile
         {
             centro = Vector3.zero; raggio = 0.33f; altezzaVuoto = 0.5f; altezzaPieno = 0.84f;
         }
+        // brodo giallino da subito (prima era acqua azzurra)
+        if (coloreAcqua.b > coloreAcqua.r) coloreAcqua = new Color(0.86f, 0.72f, 0.36f);
+        incendio = GetComponent<Incendio>();
+        if (incendio != null) incendio.dopoSpento += Svuota;
     }
     void Start() { Prepara(); }
-    public override void OnNetworkSpawn() { Prepara(); }
+    public override void OnNetworkSpawn()
+    {
+        Prepara();
+        if (IsServer) GameManager.NuovaSerata += Svuota;
+    }
+    public override void OnNetworkDespawn() { GameManager.NuovaSerata -= Svuota; }
     public override void OnDestroy() { if (fx) Destroy(fx.gameObject); base.OnDestroy(); }
 
     void Prepara()
@@ -205,6 +221,13 @@ public class Calderone : NetworkBehaviour, IInteragibile, IMescolabile
             mescolata.Value = Mathf.MoveTowards(mescolata.Value, 0f, Time.deltaTime * 4f);
 
         var s = S;
+        // lasciato bruciato troppo a lungo: prende fuoco
+        if (s == Stato.Bruciato && incendio != null && !incendio.Acceso)
+        {
+            tempoBruciato += Time.deltaTime;
+            if (tempoBruciato > secondiPrimaDelFuoco) incendio.ServerAccendi();
+        }
+        else tempoBruciato = 0f;
         if (s != Stato.Cuoce && s != Stato.Pronto) return;
         var r = RicettaEsatta(Lista());
         float tc = TempoCottura(r);
@@ -232,11 +255,12 @@ public class Calderone : NetworkBehaviour, IInteragibile, IMescolabile
 
     public void Interagisci(ManiGiocatore m)
     {
+        if (incendio != null && incendio.Acceso) { incendio.Interagisci(m); return; }
         var s = S;
         var ing = m.InMano;
         if (ing != null)
         {
-            if (ing.piatto || dentro.Count >= capienza || s == Stato.Pronto || s == Stato.Bruciato) return;
+            if (ing.piatto || ing.utensile || dentro.Count >= capienza || s == Stato.Pronto || s == Stato.Bruciato) return;
             ing.ServerVolaDentro(PuntoLiquido());
             m.ServerPrendi();
             dentro.Add(new FixedString32Bytes(ing.id));
@@ -258,6 +282,8 @@ public class Calderone : NetworkBehaviour, IInteragibile, IMescolabile
 
     void Svuota()
     {
+        if (!IsServer) return;
+        tempoBruciato = 0f;
         dentro.Clear();
         stato.Value = (byte)Stato.Vuoto;
         progresso.Value = 0f;
@@ -274,11 +300,12 @@ public class Calderone : NetworkBehaviour, IInteragibile, IMescolabile
     // ------------------------------------------------------------------ CLIENT
     public string Testo(ManiGiocatore m)
     {
+        if (incendio != null && incendio.Acceso) return incendio.Testo(m);
         var s = S;
         var ing = m.InMano;
         if (ing != null)
         {
-            if (ing.piatto || s == Stato.Pronto || s == Stato.Bruciato || dentro.Count >= capienza) return null;
+            if (ing.piatto || ing.utensile || s == Stato.Pronto || s == Stato.Bruciato || dentro.Count >= capienza) return null;
             return "Butta dentro " + ing.nome;
         }
         if (s == Stato.Pronto)
@@ -290,7 +317,7 @@ public class Calderone : NetworkBehaviour, IInteragibile, IMescolabile
         return null;
     }
 
-    public string TestoMescola(ManiGiocatore m) => S == Stato.Cuoce ? "Mescola" : null;
+    public string TestoMescola(ManiGiocatore m) => S == Stato.Cuoce && (incendio == null || !incendio.Acceso) ? "Mescola" : null;
 
     Vector3 PuntoLiquido()
     {
@@ -401,6 +428,7 @@ public class Calderone : NetworkBehaviour, IInteragibile, IMescolabile
             if (l.Count >= capienza && s == Stato.Cuoce) d.riga2 = string.IsNullOrEmpty(d.riga2) ? "Pieno" : d.riga2;
         }
 
+        if (incendio != null && incendio.Acceso) { incendio.Riempi(d); UIPostazione.Proponi(d, dist); return; }
         switch (s)
         {
             case Stato.Cuoce:

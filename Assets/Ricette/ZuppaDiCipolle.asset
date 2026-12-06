@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   nome: Zuppa di Cipolle
   ingredienti:
-  - cipolla
-  - cipolla
+  - cipolla_tagliata
+  - cipolla_tagliata
   tempoCottura: 10
   bruciaDopo: 10
   risultato: {fileID: 6473280696590708531, guid: d36f0bf49c6290e4681b2ef157f496bf, type: 3}

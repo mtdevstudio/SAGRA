@@ -12,8 +12,19 @@ public class GestoreClienti : NetworkBehaviour
 
     [Header("Clienti")]
     public GameObject prefabCliente;
+    [Tooltip("Se pieno, ogni cliente e' scelto a caso da qui (personaggi diversi)")]
+    public List<GameObject> prefabClienti = new List<GameObject>();
     [Tooltip("Cosa possono ordinare: le ricette con un piatto come risultato")]
     public List<Ricetta> menu = new List<Ricetta>();
+
+    [Header("Ospite VIP (il sovrano)")]
+    [Tooltip("Prefab del cliente VIP: paga di piu' ma ha poca pazienza")]
+    public GameObject prefabVIP;
+    [Range(0f, 1f)] public float probabilitaVIP = 0.15f;
+    [Tooltip("Il VIP non arriva prima di questi secondi di serata")]
+    public float vipDopo = 30f;
+    public float moltiplicatoreVIP = 2.5f;
+    [Range(0.2f, 1f)] public float pazienzaVIP = 0.7f;
 
     [Header("Posizioni")]
     [Tooltip("Dove si ferma il primo della fila")]
@@ -63,16 +74,18 @@ public class GestoreClienti : NetworkBehaviour
         tempo += Time.deltaTime;
         timer -= Time.deltaTime;
         float k = Mathf.Clamp01(tempo / durataRampa);
-        if (timer <= 0f && fila.Count < maxInFila && prefabCliente != null)
+        if (timer <= 0f && fila.Count < maxInFila && (prefabCliente != null || prefabClienti.Count > 0))
         {
-            Spawna(Mathf.Lerp(pazienzaIniziale, pazienzaMinima, k));
+            bool vip = prefabVIP != null && tempo > vipDopo && !fila.Exists(c => c != null && c.Vip) && Random.value < probabilitaVIP;
+            float pz = Mathf.Lerp(pazienzaIniziale, pazienzaMinima, k);
+            Spawna(vip ? pz * pazienzaVIP : pz, vip);
             timer = Mathf.Lerp(intervalloIniziale, intervalloMinimo, k) * Random.Range(0.8f, 1.2f);
         }
         for (int i = 0; i < fila.Count; i++)
             fila[i].destinazione = bancone + direzioneFila * (spazioFila * i);
     }
 
-    void Spawna(float pazienza)
+    void Spawna(float pazienza, bool vip = false)
     {
         var scelte = new List<Ricetta>();
         foreach (var r in menu) if (r != null && r.risultato != null) scelte.Add(r);
@@ -83,9 +96,11 @@ public class GestoreClienti : NetworkBehaviour
 
         var laterale = Vector3.Cross(Vector3.up, direzioneFila) * Random.Range(-1.2f, 1.2f);
         var pos = ingresso + laterale;
-        var go = Instantiate(prefabCliente, pos, Quaternion.LookRotation(-direzioneFila));
+        var pf = vip ? prefabVIP : prefabClienti.Count > 0 ? prefabClienti[Random.Range(0, prefabClienti.Count)] : prefabCliente;
+        if (pf == null) return;
+        var go = Instantiate(pf, pos, Quaternion.LookRotation(-direzioneFila));
         var c = go.GetComponent<ClienteNPC>();
-        c.Prepara(this, piatto.id, ric.nome, pazienza, pos);
+        c.Prepara(this, piatto.id, ric.nome, pazienza, pos, vip);
         go.GetComponent<NetworkObject>().Spawn(true);
         fila.Add(c);
     }
@@ -95,7 +110,9 @@ public class GestoreClienti : NetworkBehaviour
         fila.Remove(c);
         serviti.Value++;
         var gm = GameManager.Instance;
-        if (gm != null) gm.AddScore(premio + Mathf.RoundToInt(bonusVelocita * c.pazienza.Value));
+        int punti = premio + Mathf.RoundToInt(bonusVelocita * c.pazienza.Value);
+        if (c.Vip) punti = Mathf.RoundToInt(punti * moltiplicatoreVIP);
+        if (gm != null) gm.AddScore(punti);
     }
 
     public void Arrabbiato(ClienteNPC c)
@@ -103,7 +120,7 @@ public class GestoreClienti : NetworkBehaviour
         fila.Remove(c);
         arrabbiati.Value++;
         var gm = GameManager.Instance;
-        if (gm != null) gm.AddScore(-penalita);
+        if (gm != null) gm.AddScore(c.Vip ? -penalita * 2 : -penalita);
     }
 
     // nuova serata (RIGIOCA)

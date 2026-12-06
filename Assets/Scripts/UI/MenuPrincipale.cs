@@ -59,8 +59,6 @@ public class MenuPrincipale : MonoBehaviour
     void Start()
     {
         tInizio = Time.time;
-        var vecchio = FindAnyObjectByType<NetworkButtons>();
-        if (vecchio != null) vecchio.enabled = false;
         if (EventSystem.current == null)
         {
             var es = new GameObject("EventSystem");
@@ -331,6 +329,7 @@ public class MenuPrincipale : MonoBehaviour
 
     void AnimaMenu()
     {
+        if (IntroSplash.InCorso) tInizio = Time.time; // il menu entra solo quando finisce l'intro
         float t = Time.time - tInizio;
         // entrata a cascata da sinistra
         foreach (var (rt, ritardo) in entrate)

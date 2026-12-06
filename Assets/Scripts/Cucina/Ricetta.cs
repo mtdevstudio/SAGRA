@@ -18,12 +18,18 @@ public class Ricetta : ScriptableObject
     public int porzioni = 0;
     public Color colore = new Color(0.85f, 0.55f, 0.2f);
 
-    // ingredienti che mancano per completarla; null se dentro c'e' qualcosa che non c'entra
+    // ingredienti che mancano per completarla; null se dentro c'e' qualcosa che non c'entra.
+    // Un ingrediente TAGLIATO va bene anche dove la ricetta chiede quello intero
+    // (es. patata tagliata al posto della patata), non il contrario.
     public List<string> Mancanti(IList<string> dentro)
     {
         var resto = new List<string>(ingredienti);
         foreach (var d in dentro)
-            if (!resto.Remove(d)) return null;
+        {
+            if (resto.Remove(d)) continue;
+            if (d.EndsWith("_tagliata") && resto.Remove(d.Substring(0, d.Length - "_tagliata".Length))) continue;
+            return null;
+        }
         return resto;
     }
 

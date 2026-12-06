@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   nome: Zuppa del Borgo
   ingredienti:
-  - carota
-  - cipolla
+  - carota_tagliata
+  - cipolla_tagliata
   - patata
   tempoCottura: 14
   bruciaDopo: 10

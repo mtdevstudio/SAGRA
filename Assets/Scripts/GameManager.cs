@@ -13,6 +13,9 @@ public class GameManager : NetworkBehaviour
 
     public bool IsPlaying => Playing.Value;
 
+    // SERVER: parte quando si preme RIGIOCA (le postazioni si svuotano, il fuoco si spegne...)
+    public static event System.Action NuovaSerata;
+
     void Awake()
     {
         Instance = this;
@@ -54,6 +57,8 @@ public class GameManager : NetworkBehaviour
         TimeLeft.Value = matchDuration;
         Playing.Value = true;
         if (GestoreClienti.Istanza != null) GestoreClienti.Istanza.ServerReset();
+        Ingrediente.ServerRipulisciTutto();
+        NuovaSerata?.Invoke();
     }
 
     // punteggio, tempo, mirino e fine serata ora li disegna HUDPartita

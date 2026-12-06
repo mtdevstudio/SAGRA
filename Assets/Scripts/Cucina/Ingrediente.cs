@@ -17,6 +17,8 @@ public class Ingrediente : NetworkBehaviour, IInteragibile
         { "pane", new Color(0.9f, 0.72f, 0.42f) }, { "fagioli", new Color(0.6f, 0.35f, 0.25f) },
         { "zuppa", new Color(0.95f, 0.5f, 0.15f) }, { "zuppa_cipolle", new Color(0.9f, 0.75f, 0.45f) },
         { "sbobba", new Color(0.5f, 0.5f, 0.32f) },
+        { "carota_tagliata", new Color(1f, 0.55f, 0.15f) }, { "cipolla_tagliata", new Color(0.92f, 0.75f, 0.9f) },
+        { "patata_tagliata", new Color(0.95f, 0.8f, 0.5f) }, { "arrosto", new Color(0.55f, 0.28f, 0.12f) },
     };
     public static Color Colore(string id)
     {
@@ -35,6 +37,8 @@ public class Ingrediente : NetworkBehaviour, IInteragibile
     public string nome = "Patata";
     [Tooltip("Piatto pronto: si serve ai clienti, non si rimette in pentola")]
     public bool piatto = false;
+    [Tooltip("Attrezzo (es. secchio d'acqua): non si cucina e non fa scivolare")]
+    public bool utensile = false;
     [Tooltip("Colore del pallino nella scheda delle pentole (alpha 0 = automatico)")]
     public Color colore = new Color(1f, 1f, 1f, 0f);
     [Header("Come sta in mano")]
@@ -132,6 +136,8 @@ public class Ingrediente : NetworkBehaviour, IInteragibile
     // SERVER: vola dentro una pentola/cliente e sparisce
     public void ServerVolaDentro(Vector3 punto)
     {
+        // da qui in poi lo muove il server: cosi' il client non manda piu' posizioni di un oggetto che sta per sparire
+        if (NetworkObject.OwnerClientId != NetworkManager.ServerClientId) NetworkObject.RemoveOwnership();
         bersaglio.Value = punto;
         volando.Value = true;
         StartCoroutine(Sparisci());
@@ -141,6 +147,14 @@ public class Ingrediente : NetworkBehaviour, IInteragibile
     {
         yield return new WaitForSeconds(0.45f);
         if (IsSpawned) NetworkObject.Despawn(true);
+    }
+
+    // SERVER: nuova serata, via tutto quello che c'e' in giro (anche in mano ai giocatori)
+    public static void ServerRipulisciTutto()
+    {
+        foreach (var m in FindObjectsByType<ManiGiocatore>(FindObjectsSortMode.None)) m.ServerPrendi();
+        foreach (var i in FindObjectsByType<Ingrediente>(FindObjectsSortMode.None))
+            if (i.IsSpawned) i.NetworkObject.Despawn(true);
     }
 
     // a terra: si raccoglie con E

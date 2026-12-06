@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff094f878c772a64c8ed2aa61b897ad6, type: 3}
+  m_Name: ArrostoAlloSpiedo
+  m_EditorClassIdentifier: 
+  nome: Arrosto allo spiedo
+  ingredienti:
+  - carne
+  tempoCottura: 16
+  bruciaDopo: 8
+  risultato: {fileID: 4587325150025890413, guid: 93b1ad8d3b5cd0949adb92fb19112408, type: 3}
+  porzioni: 0
+  colore: {r: 0.55, g: 0.28, b: 0.12, a: 1}
